@@ -1,0 +1,9 @@
+{
+  "name": "bloom-4-push-pwa",
+  "version": "4.1.0",
+  "private": true,
+  "description": "BLOOM 4.0 PWA with server-side Web Push reminders",
+  "scripts": { "start": "node server.js", "dev": "node server.js", "generate-vapid": "web-push generate-vapid-keys" },
+  "engines": { "node": ">=20" },
+  "dependencies": { "express": "^4.21.2", "node-cron": "^3.0.3", "pg": "^8.13.1", "web-push": "^3.6.7" }
+}
