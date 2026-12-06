@@ -87,7 +87,7 @@ $('#sideNav').innerHTML=navHTML()+'<div class="sidefoot">BLOOM 4.0 · Personal l
 document.addEventListener('click',e=>{let n=e.target.closest('[data-go]');if(n)go(n.dataset.go)});
 $('#todayLabel').textContent=new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric',year:'numeric'});$('#dashDate').textContent=new Date().toLocaleDateString(undefined,{month:'long',day:'numeric'});
 let moods=read('moods',{}), habits=read('habits',{}), habitNames=read('habitNames',['Drink water','Move or stretch','Get daylight','Take a mindful pause','Connect with someone']), water=read('water',{}), sleep=read('sleep',{}), activities=read('activities',{}), meals=read('meals',{}), journals=read('journals',{}), goals=read('goals',[]);
-let customReminders=read('customReminders',[]), calendarCursor=new Date(), selectedCalendarDate=today(), reminderPoller=null, firedReminderKeys=read('firedReminderKeys',[]);bloomTasks=read('bloomTasks',[]);dailyFocus=read('dailyFocus',{});readingLogs=read('readingLogs',[]);milestones=read('milestones',[]);expenses=read('expenses',[]);personalNotes=read('personalNotes',[]);emergencyContact=read('emergencyContact',{});
+let customReminders=read('customReminders',[]), calendarCursor=new Date(), selectedCalendarDate=today(), reminderPoller=null, firedReminderKeys=read('firedReminderKeys',[]);
 function isoDate(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
 function dateFromISO(s){let [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)}
 function dayData(d){return {mood:moods[d],sleep:sleep[d],water:water[d]||0,habits:habits[d]||[],activities:activities[d]||[],journal:journals[d]}}
