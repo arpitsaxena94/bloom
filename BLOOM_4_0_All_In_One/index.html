@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#edf3eb"><meta name="description" content="BLOOM personal wellness companion"><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/icon-192.png"><title>BLOOM 4.0 — Personal Life & Wellness</title>
+<style>
+:root{--bg:#f2f6f0;--paper:#fff;--ink:#20352b;--muted:#748279;--green:#4e785f;--mint:#e5efe5;--line:#e4ebe2;--gold:#e9c979;--rose:#f4e7e2;--shadow:0 8px 30px #20352b0a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}
+.top{height:68px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(18px,calc((100% - 1200px)/2));position:sticky;top:0;z-index:5}.logo{font-weight:850;font-size:24px;letter-spacing:-1px}.logo span{color:var(--green)}.topright{color:var(--muted);font-size:13px}
+.shell{max-width:1200px;margin:auto;padding:22px 18px 90px;display:grid;grid-template-columns:220px 1fr;gap:22px}.side{align-self:start;position:sticky;top:88px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:12px}.nav{display:flex;align-items:center;gap:11px;border:0;background:transparent;width:100%;text-align:left;padding:11px 12px;border-radius:12px;color:#58685e;font-weight:600;margin:2px 0}.nav.active,.nav:hover{background:var(--mint);color:var(--ink)}.nav .ico{width:22px;text-align:center;font-size:18px}.sidefoot{border-top:1px solid var(--line);margin-top:10px;padding:13px 10px 5px;color:var(--muted);font-size:11px}
+main{min-width:0}.page{display:none}.page.active{display:block}.hero{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:3px 0 20px}.hero h1{font-size:29px;line-height:1.15;margin:0 0 7px;letter-spacing:-.8px}.hero p{margin:0;color:var(--muted)}.eyebrow{font-size:11px;letter-spacing:1.3px;text-transform:uppercase;color:var(--green);font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.card{background:var(--paper);border:1px solid var(--line);border-radius:19px;padding:18px;box-shadow:var(--shadow);min-width:0}.card h2{font-size:17px;margin:0 0 4px}.muted{color:var(--muted);font-size:13px}.big{font-size:31px;font-weight:800;letter-spacing:-1px}.stat{background:#f7faf6;border-radius:14px;padding:13px}.stat strong{display:block;font-size:24px}.stat small{color:var(--muted)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.btn{background:var(--green);color:white;border:0;border-radius:11px;padding:10px 14px;font-weight:700}.btn.light{background:var(--mint);color:var(--ink)}.btn.ghost{background:transparent;color:var(--green);border:1px solid var(--line)}.btn.danger{background:#f8e9e5;color:#8b493b}.btn.small{padding:7px 10px;font-size:12px}.field{width:100%;border:1px solid var(--line);border-radius:11px;padding:11px 12px;background:#fbfcfa;color:var(--ink);outline-color:#91b09a}.field:focus{border-color:#91b09a}textarea.field{min-height:100px;resize:vertical}.formrow{display:flex;gap:9px;margin-top:12px}.formrow>*{min-width:0}.pill{display:inline-flex;padding:5px 9px;border-radius:20px;background:var(--mint);font-size:11px;font-weight:700;color:var(--green)}.bar{height:9px;border-radius:10px;background:#edf2ec;overflow:hidden}.bar>i{display:block;height:100%;background:#6c9678;border-radius:10px;width:0}.moods{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.mood{border:1px solid var(--line);border-radius:13px;background:white;padding:9px 12px;min-width:65px}.mood b{display:block;font-size:22px}.mood.selected{background:var(--mint);border-color:var(--green)}.habit{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.habit:last-child{border:0}.habit input{accent-color:var(--green);width:18px;height:18px}.habit label{flex:1}.habit.done label{text-decoration:line-through;color:#99a49c}
+.listitem{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}.listitem:last-child{border:0}.listitem strong{display:block}.listitem small{color:var(--muted)}.empty{color:var(--muted);text-align:center;padding:22px 8px;font-size:13px}.chatlog{height:280px;overflow:auto;background:#f7faf6;border-radius:14px;padding:12px}.bubble{padding:10px 12px;border-radius:13px;margin:0 0 9px;max-width:88%;white-space:pre-wrap}.bubble.bot{background:#e5efe5;margin-right:auto}.bubble.user{background:#fff;margin-left:auto}.breathbox{background:var(--mint);border-radius:16px;min-height:190px;display:flex;align-items:center;justify-content:center;flex-direction:column;margin:14px 0}.orb{width:72px;height:72px;border-radius:50%;background:#83a78d;box-shadow:0 0 0 13px #83a78d25;transition:transform 4s ease}.orb.expand{transform:scale(1.5)}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:13px}.tab{padding:8px 12px;border:1px solid var(--line);background:#fff;border-radius:10px}.tab.active{background:var(--mint);border-color:#9bb5a0}.table{width:100%;border-collapse:collapse;font-size:13px}.table td,.table th{text-align:left;padding:10px 6px;border-bottom:1px solid var(--line)}.table th{color:var(--muted);font-weight:600}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#20352b;color:#fff;padding:10px 16px;border-radius:12px;display:none;z-index:10}.mobilebar{display:none}
+@media(max-width:800px){.shell{display:block;padding:16px 12px 90px}.side{display:none}.grid,.grid.three{grid-template-columns:1fr}.hero{align-items:start;flex-direction:column}.hero h1{font-size:26px}.mobilebar{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);z-index:8;overflow-x:auto;padding:6px 4px;gap:2px}.mobilebar .nav{display:flex;flex-direction:column;gap:1px;min-width:67px;padding:5px 3px;font-size:10px;margin:0;text-align:center}.mobilebar .nav .ico{font-size:18px}.top{height:58px}.topright{font-size:11px}}
+
+.taskrow{display:flex;align-items:center;gap:9px;padding:11px 0;border-bottom:1px solid var(--line)}.taskrow:last-child{border:0}.taskrow .tasktext{flex:1;min-width:0}.taskrow.done .tasktext{text-decoration:line-through;color:var(--muted)}.tag{font-size:10px;border-radius:20px;padding:3px 7px;background:var(--mint);color:var(--green)}.note-card{padding:12px 0;border-bottom:1px solid var(--line)}.note-card:last-child{border:0}
+</style></head><body>
+<header class="top"><div class="logo">bloom<span>.</span></div><div class="topright" id="todayLabel"></div></header>
+<div class="shell">
+<aside class="side" id="sideNav"></aside>
+<main>
+<section class="page active" id="dashboard">
+<div class="hero"><div><div class="eyebrow">Your personal wellness space</div><h1>Grow at your own pace. 🌿</h1><p>A kinder way to care for your mind and body, one day at a time.</p></div><span class="pill" id="dashDate"></span></div>
+<div class="grid three">
+<div class="stat"><small>Today's habits</small><strong id="dashHabits">0/5</strong><small>little steps count</small></div><div class="stat"><small>Mood check-in</small><strong id="dashMood">—</strong><small id="dashMoodText">How are you today?</small></div><div class="stat"><small>Water glasses</small><strong id="dashWater">0</strong><small>your daily log</small></div>
+</div><div style="height:16px"></div>
+<div class="grid">
+<div class="card"><div class="row"><div><h2>Daily mood check-in</h2><div class="muted">There is no right or wrong mood.</div></div><span>💚</span></div><div class="moods" id="moodChoices"><button class="mood" data-mood="Great"><b>😄</b><small>Great</small></button><button class="mood" data-mood="Good"><b>🙂</b><small>Good</small></button><button class="mood" data-mood="Okay"><b>😐</b><small>Okay</small></button><button class="mood" data-mood="Low"><b>😔</b><small>Low</small></button><button class="mood" data-mood="Stressed"><b>😣</b><small>Stressed</small></button></div></div>
+<div class="card"><div class="row"><div><h2>Today's intention</h2><div class="muted">One thing to gently focus on.</div></div><span>🎯</span></div><textarea class="field" id="intention" placeholder="Today, I want to…"></textarea><div class="formrow"><button class="btn" id="saveIntent">Save intention</button></div></div>
+<div class="card"><div class="row"><div><h2>Daily habits</h2><div class="muted">Build consistency without pressure.</div></div><button class="btn light small" data-go="habits">View all</button></div><div id="dashHabitList"></div><div class="bar"><i id="dashHabitBar"></i></div></div>
+<div class="card"><div class="row"><div><h2>Hydration</h2><div class="muted">Track your water intake.</div></div><span>💧</span></div><div class="row" style="margin:14px 0"><span class="big" id="waterCount">0</span><span class="muted">glasses today</span></div><div class="formrow"><button class="btn" id="addWater">+ Add glass</button><button class="btn light" id="removeWater">Undo</button></div></div>
+<div class="card"><h2>Sleep log</h2><div class="muted">Record last night's rest.</div><div class="row" style="margin:13px 0"><span class="big" id="sleepValue">—</span><span class="muted">hours</span></div><div class="formrow"><input class="field" id="sleepInput" type="number" min="0" max="24" step=".25" placeholder="e.g. 7.5"><button class="btn" id="saveSleep">Save</button></div></div>
+<div class="card"><h2>Mindful pause</h2><div class="muted">A short breathing reset.</div><div class="breathbox"><div class="orb" id="dashOrb"></div><b id="dashBreathText" style="margin-top:20px">Ready when you are</b></div><div class="formrow"><button class="btn" id="dashBreathStart">Start 1 minute</button><button class="btn light" id="dashBreathStop">Stop</button></div></div>
+</div></section>
+<section class="page" id="companion"><div class="hero"><div><div class="eyebrow">A supportive space</div><h1>AI Wellness Companion</h1><p>Talk through a feeling and explore a small next step.</p><p class="muted">The built-in companion uses guided responses; it is not a live AI model or a medical service.</p></div></div><div class="card"><h2>Guided coach check-in</h2><p class="muted">Choose a prompt to start a focused reflection.</p><div class="formrow"><button class="btn light small" data-coach="Help me plan a gentle day">Plan my day</button><button class="btn light small" data-coach="Help me reset after a stressful moment">Stress reset</button><button class="btn light small" data-coach="Help me reflect on a small win">Celebrate a win</button></div></div><div class="card"><div class="chatlog" id="chatLog"><div class="bubble bot">Hi, I'm Bloom. 🌿 How are you doing today? You can share what's on your mind, or ask for a gentle self-care idea.</div></div><div class="formrow"><input class="field" id="chatInput" placeholder="Type a message…"><button class="btn" id="sendChat">Send</button></div><div class="formrow"><button class="btn light small" id="quickStress">I'm stressed</button><button class="btn light small" id="quickLow">I'm feeling low</button><button class="btn light small" id="quickSleep">Help me wind down</button></div>
+<div class="formrow"><button class="btn" id="voiceStart">🎙 Speak</button><button class="btn light" id="voiceStop">Stop listening</button><button class="btn light" id="voiceToggle">🔊 Voice replies: On</button></div>
+<p class="muted" id="voiceStatus">Voice input depends on browser speech recognition support. Microphone permission may be requested.</p>
+<p class="muted" style="margin-top:12px">This version uses built-in supportive responses, not a live AI model. It is not medical care or a crisis service.</p></div></section>
+<section class="page" id="habits"><div class="hero"><div><div class="eyebrow">Small steps, steady growth</div><h1>Habit tracker</h1><p>Tick off what you manage today. Your routine can be personal.</p></div></div><div class="grid"><div class="card"><h2>Today's habits</h2><div class="muted">Your checklist resets each calendar day.</div><div id="habitFull"></div><div class="bar" style="margin-top:14px"><i id="habitBar"></i></div><p class="muted" id="habitSummary"></p></div><div class="card"><h2>Add a personal habit</h2><div class="muted">Choose something realistic and kind.</div><div class="formrow"><input class="field" id="newHabit" placeholder="e.g. Read for 10 minutes"><button class="btn" id="addHabit">Add</button></div><div class="muted" style="margin-top:12px">Examples: take a short walk, stretch, read, tidy one small area.</div></div></div></section>
+<section class="page" id="fitness"><div class="hero"><div><div class="eyebrow">Move in a way that feels good</div><h1>Fitness & movement</h1><p>Log activity minutes; no competition, just awareness.</p></div></div><div class="grid"><div class="card"><h2>Activity log</h2><div class="row" style="margin:12px 0"><span class="big" id="activityTotal">0</span><span class="muted">minutes today</span></div><div class="formrow"><input class="field" id="activityName" placeholder="Activity (walk, yoga…)"><input class="field" id="activityMins" type="number" min="1" max="1440" placeholder="Minutes"></div><div class="formrow"><button class="btn" id="addActivity">Log activity</button></div><div id="activityList"></div></div><div class="card"><h2>Gentle movement ideas</h2><div class="listitem"><span>🚶 Easy walk</span><span class="muted">5–15 min</span></div><div class="listitem"><span>🧘 Gentle stretch</span><span class="muted">3–10 min</span></div><div class="listitem"><span>💃 Move to a favourite song</span><span class="muted">1–2 songs</span></div><p class="muted">Choose movement that suits your ability and health. Stop if you feel pain, dizzy or unwell.</p></div></div></section>
+<section class="page" id="nutrition"><div class="hero"><div><div class="eyebrow">Nourish, don't restrict</div><h1>Nutrition journal</h1><p>Note meals and how they made you feel. No calorie judgement.</p></div></div><div class="grid"><div class="card"><h2>Add a meal note</h2><select class="field" id="mealType"><option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Snack</option></select><div style="height:9px"></div><textarea class="field" id="mealNote" placeholder="What did you eat? Any notes about energy or enjoyment?"></textarea><div class="formrow"><button class="btn" id="saveMeal">Save meal</button></div></div><div class="card"><h2>Today's food notes</h2><div id="mealList"></div></div></div></section>
+<section class="page" id="journal"><div class="hero"><div><div class="eyebrow">Make space for your thoughts</div><h1>Journal & gratitude</h1><p>A private place for reflections, little wins and gratitude.</p></div></div><div class="grid"><div class="card"><h2>Today's journal</h2><textarea class="field" id="journalText" placeholder="Today I noticed…"></textarea><div style="height:10px"></div><input class="field" id="gratitudeText" placeholder="One thing I'm grateful for…"><div class="formrow"><button class="btn" id="saveJournal">Save entry</button></div><p class="muted" id="journalStatus"></p></div><div class="card"><h2>Past entries</h2><div id="journalHistory"></div></div></div></section>
+<section class="page" id="sleep"><div class="hero"><div><div class="eyebrow">Rest is part of wellbeing</div><h1>Sleep tracker</h1><p>Keep a simple record of sleep duration and notes.</p></div></div><div class="grid"><div class="card"><h2>Log last night's sleep</h2><label class="muted">Hours slept</label><input class="field" id="sleepInput2" type="number" min="0" max="24" step=".25" placeholder="e.g. 7"><div style="height:10px"></div><textarea class="field" id="sleepNote" placeholder="How did you feel on waking?"></textarea><div class="formrow"><button class="btn" id="saveSleep2">Save sleep log</button></div></div><div class="card"><h2>Recent sleep logs</h2><div id="sleepHistory"></div></div></div></section>
+<section class="page" id="goals"><div class="hero"><div><div class="eyebrow">Progress over perfection</div><h1>Goals & intentions</h1><p>Turn a big idea into one manageable next step.</p></div></div><div class="grid"><div class="card"><h2>Create a goal</h2><input class="field" id="goalName" placeholder="What would you like to work towards?"><div class="formrow"><input class="field" id="goalDate" type="date"><button class="btn" id="addGoal">Add goal</button></div></div><div class="card"><h2>Your goals</h2><div id="goalList"></div></div></div></section>
+<section class="page" id="reports"><div class="hero"><div><div class="eyebrow">Notice your patterns</div><h1>Wellness reports</h1><p>A simple summary of the information you have logged on this device.</p></div><button class="btn light" id="exportData">Export my data</button></div><div class="grid three"><div class="stat"><small>Mood check-ins</small><strong id="reportMoods">0</strong></div><div class="stat"><small>Habit ticks today</small><strong id="reportHabits">0</strong></div><div class="stat"><small>Activities today</small><strong id="reportActivity">0 min</strong></div></div><div style="height:16px"></div><div class="card"><h2>Recent mood check-ins</h2><div id="moodHistory"></div><p class="muted">These are personal reflection records, not a clinical assessment or wellness score.</p></div></section>
+
+<section class="page" id="analytics"><div class="hero"><div><div class="eyebrow">Your patterns, at a glance</div><h1>Wellness analytics</h1><p>Visual summaries of the information you choose to log.</p></div><select class="field" id="analyticsRange" style="max-width:150px"><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select></div>
+<div class="grid three"><div class="stat"><small>Logged mood days</small><strong id="anMoodDays">0</strong></div><div class="stat"><small>Average sleep</small><strong id="anSleepAvg">—</strong></div><div class="stat"><small>Activity minutes</small><strong id="anActivity">0</strong></div></div>
+<div style="height:16px"></div><div class="grid"><div class="card"><h2>Mood trend</h2><p class="muted">Mood levels: Low 1 · Stressed 2 · Okay 3 · Good 4 · Great 5</p><div id="moodChart" style="width:100%;overflow:hidden"></div></div><div class="card"><h2>Sleep trend</h2><p class="muted">Hours recorded per day</p><div id="sleepChart" style="width:100%;overflow:hidden"></div></div><div class="card"><h2>Habit completion</h2><p class="muted">Completed habits per day</p><div id="habitChart" style="width:100%;overflow:hidden"></div></div><div class="card"><h2>Activity minutes</h2><p class="muted">Movement logged per day</p><div id="activityChart" style="width:100%;overflow:hidden"></div></div></div>
+<p class="muted" style="margin-top:12px">Charts reflect saved entries only. Missing entries are shown as gaps or zero; this is not a medical assessment.</p></section>
+<section class="page" id="calendar"><div class="hero"><div><div class="eyebrow">Your wellness timeline</div><h1>Calendar</h1><p>Review your mood, habits, sleep and journal by date.</p></div></div><div class="card"><div class="row"><button class="btn light" id="calPrev">←</button><h2 id="calMonth" style="margin:0">Month</h2><button class="btn light" id="calNext">→</button></div><div id="calendarGrid" style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:16px"></div><div class="muted" style="margin-top:12px">● Mood logged　● Activity or habit logged　● Journal saved</div></div><div class="card" style="margin-top:16px"><h2 id="calSelectedTitle">Select a date</h2><div id="calDetails" class="muted">Choose a calendar day to see its wellness entries.</div></div></section>
+<section class="page" id="reminders"><div class="hero"><div><div class="eyebrow">Gentle nudges, on your schedule</div><h1>Reminders & notifications</h1><p>Create one-time or daily reminders for your routine.</p></div></div><div class="grid"><div class="card"><h2>Add a reminder</h2><label class="muted">Reminder title</label><input class="field" id="newReminderTitle" placeholder="e.g. Take a mindful pause"><div style="height:9px"></div><div class="formrow"><div style="flex:1"><label class="muted">Date</label><input class="field" id="newReminderDate" type="date"></div><div style="flex:1"><label class="muted">Time</label><input class="field" id="newReminderTime" type="time" value="09:00"></div></div><div class="formrow"><select class="field" id="newReminderRepeat"><option value="once">Only once</option><option value="daily">Every day</option></select><button class="btn" id="addReminder">Add reminder</button></div><div class="formrow"><button class="btn light" id="enableNotifications">Enable browser notifications</button><button class="btn ghost" id="installApp" hidden>Install BLOOM</button><button class="btn ghost" id="testNotification">Test notification</button></div><p class="muted" id="notificationStatus">Install BLOOM from Chrome and allow notifications. Scheduled reminders are checked while the app is open; background alerts need a push server.</p></div><div class="card"><h2>Your reminders</h2><div id="reminderList"></div></div></div></section>
+
+
+<section class="page" id="planner"><div class="hero"><div><div class="eyebrow">Make room for what matters</div><h1>Daily life planner</h1><p>Plan tasks, priorities and personal appointments.</p></div><span class="pill" id="plannerToday"></span></div>
+<div class="grid"><div class="card"><h2>Add a task</h2><input class="field" id="taskTitle" placeholder="What needs doing?"><div class="formrow"><input class="field" id="taskDate" type="date"><select class="field" id="taskPriority"><option value="Normal">Normal priority</option><option value="High">High priority</option><option value="Low">Low priority</option></select></div><div class="formrow"><button class="btn" id="addTask">Add task</button></div></div><div class="card"><h2>Daily focus</h2><p class="muted">Choose up to three priorities for today.</p><div id="todayFocus"></div><div class="formrow"><input class="field" id="focusInput" placeholder="One important thing…"><button class="btn" id="addFocus">Add</button></div></div></div>
+<div class="card" style="margin-top:16px"><div class="row"><h2>Tasks & appointments</h2><select class="field" id="taskFilter" style="max-width:150px"><option value="all">All tasks</option><option value="open">Open</option><option value="done">Completed</option></select></div><div id="taskList"></div></div></section>
+<section class="page" id="growth"><div class="hero"><div><div class="eyebrow">Small steps, lasting growth</div><h1>Learning & personal growth</h1><p>Track reading, learning sessions and milestones.</p></div></div>
+<div class="grid"><div class="card"><h2>Reading tracker</h2><input class="field" id="bookTitle" placeholder="Book or learning resource"><div class="formrow"><input class="field" id="bookPages" type="number" min="1" placeholder="Pages / minutes"><select class="field" id="bookKind"><option value="pages">Pages read</option><option value="minutes">Minutes learned</option></select></div><div class="formrow"><button class="btn" id="logReading">Log progress</button></div><div id="readingSummary" class="muted" style="margin-top:12px"></div></div>
+<div class="card"><h2>Milestones</h2><input class="field" id="milestoneTitle" placeholder="A skill or milestone"><div class="formrow"><input class="field" id="milestoneDate" type="date"><button class="btn" id="addMilestone">Add milestone</button></div><div id="milestoneList"></div></div></div>
+<div class="card" style="margin-top:16px"><h2>Recent learning sessions</h2><div id="readingList"></div></div></section>
+<section class="page" id="money"><div class="hero"><div><div class="eyebrow">Know where your money goes</div><h1>Personal expenses</h1><p>A simple private expense log. Not connected to your bank.</p></div></div>
+<div class="grid three"><div class="stat"><small>This month</small><strong id="monthSpend">₹0</strong></div><div class="stat"><small>Entries this month</small><strong id="monthCount">0</strong></div><div class="stat"><small>Largest category</small><strong id="topCategory">—</strong></div></div>
+<div class="grid" style="margin-top:16px"><div class="card"><h2>Add expense</h2><input class="field" id="expenseTitle" placeholder="What did you spend on?"><div class="formrow"><input class="field" id="expenseAmount" type="number" min="0.01" step="0.01" placeholder="Amount ₹"><select class="field" id="expenseCategory"><option>Food</option><option>Travel</option><option>Shopping</option><option>Bills</option><option>Health</option><option>Learning</option><option>Other</option></select></div><div class="formrow"><input class="field" id="expenseDate" type="date"><button class="btn" id="addExpense">Save expense</button></div></div>
+<div class="card"><h2>Category breakdown</h2><div id="expenseBreakdown"></div></div></div><div class="card" style="margin-top:16px"><h2>Expense history</h2><div id="expenseList"></div></div></section>
+<section class="page" id="notes"><div class="hero"><div><div class="eyebrow">Your personal knowledge hub</div><h1>My notes</h1><p>Save ideas, important information and reflections on this device.</p></div></div>
+<div class="grid"><div class="card"><h2>Create a note</h2><input class="field" id="noteTitle" placeholder="Note title"><select class="field" id="noteCategory" style="margin-top:9px"><option>Personal</option><option>Ideas</option><option>Work</option><option>Learning</option><option>Wellness</option><option>Important</option></select><textarea class="field" id="noteBody" placeholder="Write your note…" style="margin-top:9px"></textarea><div class="formrow"><button class="btn" id="saveNote">Save note</button></div></div><div class="card"><h2>Emergency contact card</h2><p class="muted">Optional details you choose to store locally for quick reference. This does not send alerts.</p><input class="field" id="emergencyName" placeholder="Trusted contact name"><input class="field" id="emergencyPhone" placeholder="Phone number" style="margin-top:9px"><textarea class="field" id="emergencyInfo" placeholder="Optional helpful information" style="margin-top:9px"></textarea><div class="formrow"><button class="btn" id="saveEmergency">Save contact</button></div><div id="emergencyStatus" class="muted"></div></div></div>
+<div class="card" style="margin-top:16px"><h2>Saved notes</h2><input class="field" id="noteSearch" placeholder="Search your notes…"><div id="noteList"></div></div></section>
+
+<section class="page" id="settings"><div class="hero"><div><div class="eyebrow">Your space, your choices</div><h1>Settings & privacy</h1><p>Manage your local data and preferences.</p></div></div><div class="grid"><div class="card"><h2>Supabase cloud account</h2>
+<p class="muted">Create an account or sign in to back up your BLOOM data to your private cloud profile.</p>
+<input class="field" id="cloudEmail" type="email" autocomplete="email" placeholder="Email address">
+<div style="height:9px"></div><input class="field" id="cloudPassword" type="password" autocomplete="current-password" placeholder="Password (minimum 6 characters)">
+<div class="formrow"><button class="btn" id="cloudSignup">Create account</button><button class="btn light" id="cloudLogin">Sign in</button></div>
+<div class="formrow"><button class="btn light" id="cloudSync">Sync this device to cloud</button><button class="btn ghost" id="cloudLoad">Load cloud data</button></div>
+<div class="formrow"><button class="btn danger small" id="cloudLogout">Sign out</button></div>
+<p class="muted" id="cloudStatus">Not signed in. Cloud features require an internet connection.</p>
+</div><div class="card"><h2>Wellness reminders</h2><p class="muted">Set a daily reminder. Notifications work when this page is open and your browser grants permission.</p><label class="muted">Reminder type</label><select class="field" id="reminderType"><option value="water">Drink water</option><option value="mindful">Take a mindful pause</option><option value="move">Move or stretch</option><option value="journal">Write in your journal</option></select><div style="height:9px"></div><label class="muted">Time</label><input class="field" id="reminderTime" type="time" value="10:00"><div class="formrow"><button class="btn" id="saveReminder">Save reminder</button><button class="btn light" id="testReminder">Test</button></div><p class="muted" id="reminderStatus"></p></div><div class="card"><h2>Data storage</h2><p class="muted">BLOOM stores entries in this browser using local storage. Data does not sync to other devices and may be lost if browser data is cleared.</p><button class="btn light" id="backupData">Download backup</button></div><div class="card"><h2>Delete local data</h2><p class="muted">This removes BLOOM entries saved in this browser. Export a backup first if you want to keep them.</p><button class="btn danger" id="clearData">Delete all local data</button></div></div></section>
+</main></div><nav class="mobilebar" id="mobileNav"></nav><div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const $=s=>document.querySelector(s), today=()=>new Date().toLocaleDateString('en-CA'), key=(k)=>'bloom20_'+k;
+const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(key(k)))??d}catch{return d}},write=(k,v)=>localStorage.setItem(key(k),JSON.stringify(v));
+const navs=[['dashboard','⌂','Overview'],['companion','✿','Companion'],['habits','✓','Habits'],['fitness','🏃','Fitness'],['nutrition','🥑','Nutrition'],['journal','📔','Journal'],['sleep','☾','Sleep'],['goals','◎','Goals'],['reports','▥','Reports'],['analytics','📈','Analytics'],['calendar','🗓','Calendar'],['reminders','🔔','Reminders'],['planner','📅','Planner'],['growth','📚','Growth'],['money','₹','Expenses'],['notes','🗂','My Notes'],['settings','⚙','Settings']];
+function toast(t){let e=$('#toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2100)}
+function go(id){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav').forEach(x=>x.classList.toggle('active',x.dataset.go===id));window.scrollTo(0,0);renderAll()}
+function navHTML(){return navs.map(([id,ico,label])=>`<button class="nav ${id==='dashboard'?'active':''}" data-go="${id}"><span class="ico">${ico}</span>${label}</button>`).join('')}
+$('#sideNav').innerHTML=navHTML()+'<div class="sidefoot">BLOOM 4.0 · Personal life & wellness<br>Saved privately on this device</div>';$('#mobileNav').innerHTML=navHTML();
+document.addEventListener('click',e=>{let n=e.target.closest('[data-go]');if(n)go(n.dataset.go)});
+$('#todayLabel').textContent=new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric',year:'numeric'});$('#dashDate').textContent=new Date().toLocaleDateString(undefined,{month:'long',day:'numeric'});
+let moods=read('moods',{}), habits=read('habits',{}), habitNames=read('habitNames',['Drink water','Move or stretch','Get daylight','Take a mindful pause','Connect with someone']), water=read('water',{}), sleep=read('sleep',{}), activities=read('activities',{}), meals=read('meals',{}), journals=read('journals',{}), goals=read('goals',[]);
+let customReminders=read('customReminders',[]), calendarCursor=new Date(), selectedCalendarDate=today(), reminderPoller=null, firedReminderKeys=read('firedReminderKeys',[]);bloomTasks=read('bloomTasks',[]);dailyFocus=read('dailyFocus',{});readingLogs=read('readingLogs',[]);milestones=read('milestones',[]);expenses=read('expenses',[]);personalNotes=read('personalNotes',[]);emergencyContact=read('emergencyContact',{});
+function isoDate(d){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+function dateFromISO(s){let [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)}
+function dayData(d){return {mood:moods[d],sleep:sleep[d],water:water[d]||0,habits:habits[d]||[],activities:activities[d]||[],journal:journals[d]}}
+function todayHabits(){return habits[today()]||[]}
+function renderHabits(){let done=todayHabits();$('#habitFull').innerHTML=habitNames.map((h,i)=>`<div class="habit ${done.includes(h)?'done':''}"><input type="checkbox" data-habit="${encodeURIComponent(h)}" ${done.includes(h)?'checked':''}><label>${esc(h)}</label><button class="btn ghost small" data-removehabit="${i}">×</button></div>`).join('');$('#dashHabitList').innerHTML=habitNames.slice(0,3).map(h=>`<div class="habit ${done.includes(h)?'done':''}"><input type="checkbox" data-habit="${encodeURIComponent(h)}" ${done.includes(h)?'checked':''}><label>${esc(h)}</label></div>`).join('');let pct=habitNames.length?done.length/habitNames.length*100:0;$('#habitBar').style.width=pct+'%';$('#dashHabitBar').style.width=pct+'%';$('#habitSummary').textContent=`${done.length} of ${habitNames.length} habits completed today.`;$('#dashHabits').textContent=done.length+'/'+habitNames.length}
+function renderMood(){let m=moods[today()];document.querySelectorAll('[data-mood]').forEach(b=>b.classList.toggle('selected',b.dataset.mood===m));$('#dashMood').textContent=({Great:'😄',Good:'🙂',Okay:'😐',Low:'😔',Stressed:'😣'})[m]||'—';$('#dashMoodText').textContent=m||'How are you today?'}
+function renderWater(){let n=water[today()]||0;$('#waterCount').textContent=n;$('#dashWater').textContent=n}
+function renderSleep(){let s=sleep[today()];$('#sleepValue').textContent=s?Number(s.hours).toString():'—';$('#sleepHistory').innerHTML=Object.entries(sleep).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,8).map(([d,v])=>`<div class="listitem"><span><strong>${d}</strong><small>${esc(v.note||'No note')}</small></span><b>${v.hours} h</b></div>`).join('')||'<div class="empty">No sleep logs yet.</div>'}
+function renderActivities(){let a=activities[today()]||[];$('#activityTotal').textContent=a.reduce((s,x)=>s+x.mins,0);$('#reportActivity').textContent=$('#activityTotal').textContent+' min';$('#activityList').innerHTML=a.map((x,i)=>`<div class="listitem"><span><strong>${esc(x.name)}</strong><small>${x.mins} minutes</small></span><button class="btn ghost small" data-delactivity="${i}">Remove</button></div>`).join('')||'<div class="empty">No activities logged today.</div>'}
+function renderMeals(){let a=meals[today()]||[];$('#mealList').innerHTML=a.map(x=>`<div class="listitem"><span><strong>${esc(x.type)}</strong><small>${esc(x.note)}</small></span></div>`).join('')||'<div class="empty">No meals noted yet.</div>'}
+function renderJournal(){let j=journals[today()]||{};$('#journalText').value=j.text||'';$('#gratitudeText').value=j.gratitude||'';$('#journalHistory').innerHTML=Object.entries(journals).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,8).map(([d,v])=>`<div class="listitem"><span><strong>${d}</strong><small>${esc((v.text||v.gratitude||'').slice(0,85))}</small></span></div>`).join('')||'<div class="empty">Your saved reflections will appear here.</div>'}
+function renderGoals(){$('#goalList').innerHTML=goals.map((g,i)=>`<div class="listitem"><span><strong>${esc(g.name)}</strong><small>${g.date?'Target: '+g.date:'No target date'}</small></span><button class="btn ${g.done?'light':'ghost'} small" data-goaldone="${i}">${g.done?'Done':'Complete'}</button></div>`).join('')||'<div class="empty">No goals yet. Start with one small goal.</div>'}
+function renderReports(){let entries=Object.entries(moods).sort((a,b)=>b[0].localeCompare(a[0]));$('#reportMoods').textContent=entries.length;$('#reportHabits').textContent=todayHabits().length;$('#moodHistory').innerHTML=entries.slice(0,10).map(([d,m])=>`<div class="listitem"><span><strong>${d}</strong></span><span>${({Great:'😄 Great',Good:'🙂 Good',Okay:'😐 Okay',Low:'😔 Low',Stressed:'😣 Stressed'})[m]||m}</span></div>`).join('')||'<div class="empty">No mood check-ins yet.</div>'}
+
+function svgLineChart(containerId, values, colorLabel, suffix=''){
+ const el=document.getElementById(containerId); if(!el)return;
+ const W=520,H=190,L=30,R=12,T=14,B=30,innerW=W-L-R,innerH=H-T-B;
+ if(!values.length){el.innerHTML='<div class="empty">No entries yet. Add a few logs to see your graph.</div>';return}
+ const nums=values.map(v=>v.value).filter(v=>v!==null&&Number.isFinite(v));
+ if(!nums.length){el.innerHTML='<div class="empty">No entries yet.</div>';return}
+ const max=Math.max(5,...nums), min=0, pts=values.map((v,i)=>v.value===null?null:[L+(values.length===1?innerW/2:i*innerW/(values.length-1)),T+innerH-(v.value-min)/(max-min)*innerH]);
+ let path='',dots='';
+ pts.forEach((p,i)=>{if(!p)return;path+=(i===0||!pts[i-1]?'M':'L')+p[0].toFixed(1)+','+p[1].toFixed(1)+' ';dots+=`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#4e785f"><title>${values[i].label}: ${values[i].value}${suffix}</title></circle>`});
+ const labels=values.map((v,i)=>i%Math.max(1,Math.ceil(values.length/6))===0?`<text x="${L+(values.length===1?innerW/2:i*innerW/(values.length-1))}" y="${H-8}" text-anchor="middle" font-size="10" fill="#748279">${v.label}</text>`:'').join('');
+ el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${colorLabel}" style="width:100%;height:auto"><line x1="${L}" y1="${T+innerH}" x2="${W-R}" y2="${T+innerH}" stroke="#e4ebe2"/><line x1="${L}" y1="${T+innerH/2}" x2="${W-R}" y2="${T+innerH/2}" stroke="#edf2ec" stroke-dasharray="4 4"/><path d="${path}" fill="none" stroke="#6c9678" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${dots}${labels}</svg>`;
+}
+function renderAnalytics(){
+ const count=Number($('#analyticsRange')?.value||7), dates=[];
+ for(let i=count-1;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);dates.push(isoDate(d))}
+ const moodVal={Low:1,Stressed:2,Okay:3,Good:4,Great:5};
+ const short=d=>dateFromISO(d).toLocaleDateString(undefined,{month:'numeric',day:'numeric'});
+ const vals=(obj,fn)=>dates.map(d=>({label:short(d),value:obj[d]===undefined||obj[d]===null?null:fn(obj[d])}));
+ svgLineChart('moodChart',vals(moods,v=>moodVal[v]||null),'Mood trend');
+ svgLineChart('sleepChart',vals(sleep,v=>Number(v.hours)),'Sleep trend',' h');
+ svgLineChart('habitChart',dates.map(d=>({label:short(d),value:(habits[d]||[]).length})),'Habit completion');
+ svgLineChart('activityChart',dates.map(d=>({label:short(d),value:(activities[d]||[]).reduce((s,x)=>s+Number(x.mins||0),0)})),'Activity minutes',' min');
+ const slept=dates.filter(d=>sleep[d]).map(d=>Number(sleep[d].hours));
+ $('#anMoodDays').textContent=dates.filter(d=>moods[d]).length;
+ $('#anSleepAvg').textContent=slept.length?(slept.reduce((a,b)=>a+b,0)/slept.length).toFixed(1)+' h':'—';
+ $('#anActivity').textContent=dates.reduce((s,d)=>s+(activities[d]||[]).reduce((a,x)=>a+Number(x.mins||0),0),0);
+}
+function renderCalendar(){
+ const y=calendarCursor.getFullYear(),m=calendarCursor.getMonth(),first=new Date(y,m,1),start=(first.getDay()+6)%7,days=new Date(y,m+1,0).getDate();
+ $('#calMonth').textContent=calendarCursor.toLocaleDateString(undefined,{month:'long',year:'numeric'});
+ const names=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+ let cells=names.map(n=>`<div style="text-align:center;color:#748279;font-size:12px;padding:6px">${n}</div>`).join('');
+ for(let i=0;i<start;i++)cells+='<div></div>';
+ for(let day=1;day<=days;day++){
+  let d=isoDate(new Date(y,m,day)),data=dayData(d),marks=(data.mood?'●':'')+(data.habits.length||data.activities.length?'•':'')+(data.journal?'✎':'');
+  cells+=`<button data-caldate="${d}" class="btn ${d===selectedCalendarDate?'':'light'}" style="padding:8px 2px;min-height:54px;background:${d===selectedCalendarDate?'#4e785f':'#f7faf6'};color:${d===selectedCalendarDate?'white':'#20352b'};border:1px solid #e4ebe2"><b>${day}</b><small style="display:block;font-size:10px;opacity:.8">${marks}</small></button>`;
+ }
+ $('#calendarGrid').innerHTML=cells;showCalendarDetails(selectedCalendarDate);
+}
+function showCalendarDetails(d){
+ selectedCalendarDate=d;const x=dayData(d);
+ $('#calSelectedTitle').textContent=dateFromISO(d).toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+ const lines=[];
+ if(x.mood)lines.push('Mood: '+x.mood);if(x.sleep)lines.push('Sleep: '+x.sleep.hours+' hours');if(x.water)lines.push('Water: '+x.water+' glasses');
+ if(x.habits.length)lines.push('Habits: '+x.habits.join(', '));if(x.activities.length)lines.push('Activities: '+x.activities.map(a=>a.name+' ('+a.mins+' min)').join(', '));
+ if(x.journal)lines.push('Journal: '+(x.journal.text||x.journal.gratitude||'Entry saved').slice(0,180));
+ $('#calDetails').innerHTML=lines.length?lines.map(t=>`<div class="listitem">${esc(t)}</div>`).join():'No wellness entries saved for this date.';
+}
+function renderCustomReminders(){
+ const box=$('#reminderList');if(!box)return;
+ box.innerHTML=customReminders.length?customReminders.map((r,i)=>`<div class="listitem"><span><strong>${esc(r.title)}</strong><small>${r.date} · ${r.time} · ${r.repeat==='daily'?'Daily':'Once'} · ${r.enabled?'Active':'Paused'}</small></span><span style="display:flex;gap:5px"><button class="btn light small" data-toggle-rem="${i}">${r.enabled?'Pause':'Resume'}</button><button class="btn danger small" data-delete-rem="${i}">×</button></span></div>`).join():'<div class="empty">No custom reminders yet.</div>';
+}
+async function sendBrowserNotification(title,body){
+ if(!('Notification'in window)||Notification.permission!=='granted'){toast(body);return}
+ try{
+  if('serviceWorker'in navigator && location.protocol!=='file:'){
+   const reg=await navigator.serviceWorker.ready;
+   await reg.showNotification(title,{body,icon:'./icons/icon-192.png',badge:'./icons/icon-192.png',tag:'bloom-'+Date.now()});
+  }else{new Notification(title,{body,icon:'./icons/icon-192.png'});}
+ }catch(err){toast('Notification could not be shown. Check Chrome site permissions.');}
+}
+function checkCustomReminders(){
+ const now=new Date(),date=isoDate(now),time=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+ customReminders.forEach((r,i)=>{
+  if(!r.enabled||r.time!==time||(r.repeat==='once'&&r.date!==date))return;
+  const keyId=i+'|'+date+'|'+time;if(firedReminderKeys.includes(keyId))return;
+  firedReminderKeys.push(keyId);write('firedReminderKeys',firedReminderKeys);
+  sendBrowserNotification('BLOOM · '+r.title,'It is time for your scheduled wellness reminder.');
+  if(r.repeat==='once'){r.enabled=false;write('customReminders',customReminders);renderCustomReminders()}
+ });
+}
+
+
+let bloomTasks=read('bloomTasks',[]),dailyFocus=read('dailyFocus',{}),readingLogs=read('readingLogs',[]),milestones=read('milestones',[]),expenses=read('expenses',[]),personalNotes=read('personalNotes',[]),emergencyContact=read('emergencyContact',{});
+function renderPlanner(){
+ const d=today();$('#plannerToday').textContent=new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
+ const f=dailyFocus[d]||[];$('#todayFocus').innerHTML=f.length?f.map((x,i)=>`<div class="listitem"><span>${esc(x)}</span><button class="btn ghost small" data-focus-del="${i}">×</button></div>`).join():'<div class="empty">Add up to three priorities for today.</div>';
+ const filter=$('#taskFilter')?.value||'all',list=bloomTasks.filter(t=>filter==='all'||(filter==='done'?t.done:!t.done)).sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+ $('#taskList').innerHTML=list.length?list.map(t=>{let i=bloomTasks.indexOf(t);return `<div class="taskrow ${t.done?'done':''}"><input type="checkbox" data-task-done="${i}" ${t.done?'checked':''}><span class="tasktext"><strong>${esc(t.title)}</strong><small class="muted"> ${t.date||'No date'} · ${esc(t.priority)}</small></span><button class="btn danger small" data-task-del="${i}">×</button></div>`}).join():'<div class="empty">No tasks match this view.</div>';
+}
+function renderGrowth(){
+ const totalPages=readingLogs.filter(x=>x.kind==='pages').reduce((s,x)=>s+x.amount,0),totalMinutes=readingLogs.filter(x=>x.kind==='minutes').reduce((s,x)=>s+x.amount,0);
+ $('#readingSummary').textContent=`Total tracked: ${totalPages} pages read · ${totalMinutes} learning minutes`;
+ $('#readingList').innerHTML=readingLogs.slice().reverse().slice(0,20).map(x=>`<div class="listitem"><span><strong>${esc(x.title)}</strong><small>${x.date} · ${x.amount} ${x.kind}</small></span><button class="btn danger small" data-reading-del="${x.id}">×</button></div>`).join('')||'<div class="empty">No learning sessions logged yet.</div>';
+ $('#milestoneList').innerHTML=milestones.map((m,i)=>`<div class="listitem"><span><strong>${esc(m.title)}</strong><small>${m.date||'No date'}</small></span><button class="btn ghost small" data-milestone-done="${i}">${m.done?'Completed':'Mark done'}</button></div>`).join('')||'<div class="empty">Add a milestone you want to reach.</div>';
+}
+function renderMoney(){
+ const month=today().slice(0,7),items=expenses.filter(x=>x.date?.startsWith(month)),sum=items.reduce((s,x)=>s+x.amount,0),cats={};
+ items.forEach(x=>cats[x.category]=(cats[x.category]||0)+x.amount);
+ $('#monthSpend').textContent='₹'+sum.toLocaleString('en-IN',{maximumFractionDigits:2});$('#monthCount').textContent=items.length;
+ const top=Object.entries(cats).sort((a,b)=>b[1]-a[1])[0];$('#topCategory').textContent=top?top[0]:'—';
+ $('#expenseBreakdown').innerHTML=Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="listitem"><span>${esc(k)}</span><strong>₹${v.toLocaleString('en-IN',{maximumFractionDigits:2})}</strong></div>`).join('')||'<div class="empty">No expenses this month.</div>';
+ $('#expenseList').innerHTML=expenses.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,50).map(x=>`<div class="listitem"><span><strong>${esc(x.title)}</strong><small>${x.date} · ${esc(x.category)}</small></span><span style="display:flex;gap:8px;align-items:center"><b>₹${x.amount.toLocaleString('en-IN')}</b><button class="btn danger small" data-expense-del="${x.id}">×</button></span></div>`).join('')||'<div class="empty">No expenses saved.</div>';
+}
+function renderNotes(){
+ const q=($('#noteSearch')?.value||'').toLowerCase(),filtered=personalNotes.filter(n=>(n.title+' '+n.body+' '+n.category).toLowerCase().includes(q));
+ $('#noteList').innerHTML=filtered.slice().reverse().map(n=>`<div class="note-card"><div class="row"><strong>${esc(n.title)}</strong><button class="btn danger small" data-note-del="${n.id}">Delete</button></div><small class="muted">${n.date} · ${esc(n.category)}</small><p style="white-space:pre-wrap;margin:7px 0 0">${esc(n.body)}</p></div>`).join('')||'<div class="empty">No matching notes.</div>';
+ $('#emergencyName').value=emergencyContact.name||'';$('#emergencyPhone').value=emergencyContact.phone||'';$('#emergencyInfo').value=emergencyContact.info||'';
+ $('#emergencyStatus').textContent=emergencyContact.name?'Contact saved on this device.':'No contact saved.';
+}
+
+function renderAll(){renderHabits();renderMood();renderWater();renderSleep();renderActivities();renderMeals();renderJournal();renderGoals();renderReports();renderAnalytics();renderCalendar();renderCustomReminders();renderPlanner();renderGrowth();renderMoney();renderNotes();$('#intention').value=read('intention_'+today(),'')}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.querySelectorAll('[data-mood]').forEach(b=>b.addEventListener('click',()=>{moods[today()]=b.dataset.mood;write('moods',moods);renderAll();toast('Mood check-in saved')}));
+document.addEventListener('change',e=>{if(e.target.matches('[data-habit]')){let h=decodeURIComponent(e.target.dataset.habit),a=todayHabits();habits[today()]=e.target.checked?[...new Set([...a,h])]:a.filter(x=>x!==h);write('habits',habits);renderAll()}});
+$('#saveIntent').onclick=()=>{write('intention_'+today(),$('#intention').value);toast('Intention saved')};
+$('#addWater').onclick=()=>{water[today()]=(water[today()]||0)+1;write('water',water);renderAll()};$('#removeWater').onclick=()=>{water[today()]=Math.max(0,(water[today()]||0)-1);write('water',water);renderAll()};
+$('#saveSleep').onclick=()=>saveSleep($('#sleepInput').value,'');function saveSleep(hours,note){if(hours===''||+hours<0||+hours>24){toast('Enter sleep hours from 0 to 24');return}sleep[today()]={hours:+hours,note};write('sleep',sleep);renderAll();toast('Sleep log saved')}
+$('#saveSleep2').onclick=()=>saveSleep($('#sleepInput2').value,$('#sleepNote').value);
+$('#addHabit').onclick=()=>{let v=$('#newHabit').value.trim();if(!v)return;if(habitNames.some(x=>x.toLowerCase()===v.toLowerCase())){toast('That habit already exists');return}habitNames.push(v);write('habitNames',habitNames);$('#newHabit').value='';renderAll();toast('Habit added')};
+document.addEventListener('click',e=>{let r=e.target.closest('[data-removehabit]');if(r){let i=+r.dataset.removehabit,h=habitNames[i];habitNames.splice(i,1);write('habitNames',habitNames);habits[today()]=todayHabits().filter(x=>x!==h);write('habits',habits);renderAll()}let a=e.target.closest('[data-delactivity]');if(a){let x=activities[today()]||[];x.splice(+a.dataset.delactivity,1);activities[today()]=x;write('activities',activities);renderAll()}let g=e.target.closest('[data-goaldone]');if(g){let i=+g.dataset.goaldone;goals[i].done=!goals[i].done;write('goals',goals);renderGoals()}});
+$('#addActivity').onclick=()=>{let name=$('#activityName').value.trim(),mins=Number($('#activityMins').value);if(!name||!Number.isInteger(mins)||mins<1||mins>1440){toast('Add an activity and valid minutes');return}activities[today()]=[...(activities[today()]||[]),{name,mins}];write('activities',activities);$('#activityName').value='';$('#activityMins').value='';renderAll();toast('Activity logged')};
+$('#saveMeal').onclick=()=>{let note=$('#mealNote').value.trim();if(!note){toast('Add a short meal note');return}meals[today()]=[...(meals[today()]||[]),{type:$('#mealType').value,note}];write('meals',meals);$('#mealNote').value='';renderMeals();toast('Meal note saved')};
+$('#saveJournal').onclick=()=>{journals[today()]={text:$('#journalText').value,gratitude:$('#gratitudeText').value};write('journals',journals);$('#journalStatus').textContent='Saved on this device.';renderJournal();toast('Journal saved')};
+$('#addGoal').onclick=()=>{let name=$('#goalName').value.trim();if(!name){toast('Enter a goal first');return}goals.push({name,date:$('#goalDate').value,done:false});write('goals',goals);$('#goalName').value='';$('#goalDate').value='';renderGoals();toast('Goal added')};
+function exportData(){let data={exportedAt:new Date().toISOString(),moods,habits,habitNames,water,sleep,activities,meals,journals,goals,bloomTasks,dailyFocus,readingLogs,milestones,expenses,personalNotes,emergencyContact,customReminders};let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='bloom-wellness-backup.json';a.click();URL.revokeObjectURL(url);toast('Backup downloaded')}
+$('#exportData').onclick=exportData;$('#backupData').onclick=exportData;$('#clearData').onclick=()=>{if(confirm('Delete all BLOOM data saved in this browser? This cannot be undone.')){Object.keys(localStorage).filter(k=>k.startsWith('bloom20_')).forEach(k=>localStorage.removeItem(k));location.reload()}};
+function botReply(s){let t=s.toLowerCase();if(/suicid|kill myself|end my life|hurt myself|self harm/.test(t))return "I'm really sorry you're going through this. Please reach out to a trusted person now and stay with them. If you may act on these thoughts or are in immediate danger, call emergency services (112 in India) or go to the nearest emergency department. You deserve immediate human support.";if(/stress|anxious|panic|overwhelm|tense/.test(t))return "That sounds like a lot to hold. If it feels okay, let your shoulders soften and breathe out slowly. Try one gentle round: inhale comfortably, then make the exhale a little longer. What is one thing you can make smaller or ask help with today?";if(/low|sad|lonely|down|upset/.test(t))return "I'm sorry this feels heavy. You don't have to fix everything at once. Could you try one small kind action—drink some water, step into daylight, or message someone you trust? Would you like to tell me what's been weighing on you?";if(/sleep|wind down|rest|tired/.test(t))return "A gentle wind-down could help: lower the lights, put your phone aside for a little while, and choose a quiet activity. If sleep difficulties persist or affect daily life, consider talking with a healthcare professional.";if(/hello|hi|hey/.test(t))return "Hello 🌱 I'm here to listen. How are you feeling right now?";if(/walk|exercise|move|fitness/.test(t))return "If it feels safe and comfortable, try a relaxed 5-minute walk or a gentle stretch. Adapt it to your body and stop if you feel pain, dizzy or unwell.";return "Thanks for sharing that with me. I hear you. What part of this feels most important right now? We can look for one small, manageable next step together."}
+function sendChat(v){v=(v||$('#chatInput').value).trim();if(!v)return;let log=$('#chatLog'),u=document.createElement('div');u.className='bubble user';u.textContent=v;log.appendChild(u);$('#chatInput').value='';let b=document.createElement('div');b.className='bubble bot';b.textContent=botReply(v);log.appendChild(b);log.scrollTop=log.scrollHeight}
+$('#sendChat').onclick=()=>sendChat();$('#chatInput').addEventListener('keydown',e=>{if(e.key==='Enter')sendChat()});$('#quickStress').onclick=()=>sendChat('I feel stressed');$('#quickLow').onclick=()=>sendChat('I am feeling low');$('#quickSleep').onclick=()=>sendChat('Help me wind down');
+let breathTimer=null;function startBreath(){stopBreath();let end=Date.now()+60000,orb=$('#dashOrb');function tick(){let left=Math.max(0,Math.ceil((end-Date.now())/1000));if(!left){stopBreath();$('#dashBreathText').textContent='Well done. Take your time.';return}let phase=(60-left)%10;$('#dashBreathText').textContent=(phase<4?'Breathe in':'Breathe out')+' · '+left+'s';orb.classList.toggle('expand',phase<4);breathTimer=setTimeout(tick,250)}tick()}function stopBreath(){if(breathTimer)clearTimeout(breathTimer);breathTimer=null;$('#dashOrb').classList.remove('expand')}$('#dashBreathStart').onclick=startBreath;$('#dashBreathStop').onclick=()=>{stopBreath();$('#dashBreathText').textContent='Paused. Return anytime.'};
+
+// Voice conversation (browser-native speech APIs; availability varies by browser/device).
+let voiceEnabled=true,recognition=null;
+const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+function speakReply(text){if(!voiceEnabled||!('speechSynthesis'in window))return;window.speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(text);u.rate=1;u.pitch=1;window.speechSynthesis.speak(u)}
+const originalSendChat=sendChat;
+sendChat=function(v){let before=$('#chatLog').children.length;originalSendChat(v);let last=$('#chatLog').lastElementChild;if(last&&last.classList.contains('bubble')&&last.classList.contains('bot'))speakReply(last.textContent)};
+$('#voiceToggle').onclick=()=>{voiceEnabled=!voiceEnabled;$('#voiceToggle').textContent=voiceEnabled?'🔊 Voice replies: On':'🔇 Voice replies: Off';if(!voiceEnabled&&'speechSynthesis'in window)window.speechSynthesis.cancel()};
+$('#voiceStart').onclick=()=>{if(!SpeechRecognition){$('#voiceStatus').textContent='Speech recognition is not supported in this browser. Try Chrome on a supported device.';return}try{recognition=new SpeechRecognition();recognition.lang='en-IN';recognition.interimResults=false;recognition.maxAlternatives=1;recognition.onstart=()=>$('#voiceStatus').textContent='Listening… speak now';recognition.onerror=e=>$('#voiceStatus').textContent='Voice input error: '+e.error;recognition.onresult=e=>{let t=e.results[0][0].transcript;$('#chatInput').value=t;sendChat(t);$('#voiceStatus').textContent='Heard: '+t};recognition.onend=()=>{if($('#voiceStatus').textContent==='Listening… speak now')$('#voiceStatus').textContent='Listening stopped.'};recognition.start()}catch(e){$('#voiceStatus').textContent='Could not start microphone. Check browser permissions.'}};
+$('#voiceStop').onclick=()=>{if(recognition)recognition.stop();if('speechSynthesis'in window)window.speechSynthesis.cancel();$('#voiceStatus').textContent='Voice stopped.'};
+
+// BLOOM 3.0 calendar, analytics and custom reminder interactions.
+$('#analyticsRange').addEventListener('change',renderAnalytics);
+$('#calPrev').onclick=()=>{calendarCursor.setMonth(calendarCursor.getMonth()-1);renderCalendar()};
+$('#calNext').onclick=()=>{calendarCursor.setMonth(calendarCursor.getMonth()+1);renderCalendar()};
+document.addEventListener('click',e=>{
+ const day=e.target.closest('[data-caldate]');if(day){showCalendarDetails(day.dataset.caldate);renderCalendar()}
+ const t=e.target.closest('[data-toggle-rem]');if(t){let r=customReminders[+t.dataset.toggleRem];r.enabled=!r.enabled;write('customReminders',customReminders);renderCustomReminders()}
+ const d=e.target.closest('[data-delete-rem]');if(d){customReminders.splice(+d.dataset.deleteRem,1);write('customReminders',customReminders);renderCustomReminders()}
+});
+$('#addReminder').onclick=async()=>{
+ const title=$('#newReminderTitle').value.trim(),date=$('#newReminderDate').value||today(),time=$('#newReminderTime').value,repeat=$('#newReminderRepeat').value;
+ if(!title||!time){toast('Enter a title and time');return}
+ if(repeat==='once'&&date<today()){toast('Choose today or a future date');return}
+ if('Notification'in window&&Notification.permission==='default'){try{await Notification.requestPermission()}catch{}}
+ customReminders.push({title,date,time,repeat,enabled:true,createdAt:new Date().toISOString()});write('customReminders',customReminders);
+ $('#newReminderTitle').value='';renderCustomReminders();toast('Reminder added');
+};
+$('#enableNotifications').onclick=async()=>{
+ if(!('Notification'in window)){$('#notificationStatus').textContent='This browser does not support notifications.';return}
+ const p=await Notification.requestPermission();$('#notificationStatus').textContent=p==='granted'?'Browser notifications enabled. Keep BLOOM open for reminder checks.':'Permission not enabled. You can still use in-app reminders while the page is open.';
+};
+$('#testNotification').onclick=()=>sendBrowserNotification('BLOOM test notification','Your browser notification setup is ready to test.');
+
+// Daily reminders are checked while this page is open.
+let reminder=read('reminder',null),reminderTimer=null,lastReminderKey='';
+function reminderLabel(t){return ({water:'Time for a glass of water 💧',mindful:'Take a gentle mindful pause 🌿',move:'A little movement break? 🚶',journal:'A moment to write in your journal 📔'})[t]||'A gentle wellness reminder'}
+function showReminder(){let msg=reminderLabel(reminder.type);if('Notification'in window&&Notification.permission==='granted')new Notification('BLOOM reminder',{body:msg});else toast(msg)}
+function checkReminder(){if(!reminder||!reminder.enabled)return;let now=new Date(),hh=String(now.getHours()).padStart(2,'0'),mm=String(now.getMinutes()).padStart(2,'0'),k=now.toLocaleDateString('en-CA')+' '+hh+':'+mm;if(k===lastReminderKey)return;if(hh+':'+mm===reminder.time){lastReminderKey=k;showReminder()}}
+function scheduleReminderCheck(){if(reminderTimer)clearInterval(reminderTimer);reminderTimer=setInterval(checkReminder,15000)}
+function renderReminder(){if(!reminder)return;$('#reminderType').value=reminder.type;$('#reminderTime').value=reminder.time;$('#reminderStatus').textContent=reminder.enabled?'Daily reminder set for '+reminder.time:'No active reminder'}
+$('#saveReminder').onclick=async()=>{let type=$('#reminderType').value,time=$('#reminderTime').value;if(!time){toast('Choose a reminder time');return}let permission='unsupported';if('Notification'in window){permission=Notification.permission;if(permission==='default')permission=await Notification.requestPermission()}reminder={type,time,enabled:true};write('reminder',reminder);renderReminder();scheduleReminderCheck();toast(permission==='granted'?'Reminder saved. Notifications enabled.':'Reminder saved. Keep BLOOM open; browser notification permission is not enabled.')};
+$('#testReminder').onclick=()=>{if(!('Notification'in window)||Notification.permission!=='granted')toast(reminderLabel($('#reminderType').value));else new Notification('BLOOM test reminder',{body:reminderLabel($('#reminderType').value)})};
+
+renderReminder();scheduleReminderCheck();
+if(reminderPoller)clearInterval(reminderPoller);reminderPoller=setInterval(checkCustomReminders,15000);checkCustomReminders();
+
+// Supabase browser client: publishable key is intended for client-side use.
+// Database access is protected by the row-level security policies in the companion SQL file.
+const SUPABASE_URL = "https://celnawhhpxxwxtgrizsr.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_LCKwKhsxbtYZMbf02Jh75g_pI3aG_qZ";
+let cloudClient = null, cloudUser = null;
+function cloudStatus(message){const el=$('#cloudStatus');if(el)el.textContent=message}
+function localSnapshot(){
+  const out={};
+  for(let i=0;i<localStorage.length;i++){
+    const k=localStorage.key(i);
+    if(k&&k.startsWith('bloom20_')){try{out[k.slice(8)]=JSON.parse(localStorage.getItem(k))}catch{}}
+  }
+  return out;
+}
+function applyCloudSnapshot(data){
+  if(!data||typeof data!=='object')return;
+  Object.entries(data).forEach(([k,v])=>{try{localStorage.setItem('bloom20_'+k,JSON.stringify(v))}catch{}});
+  // Refresh in-memory app state from the merged local snapshot.
+  moods=read('moods',{});habits=read('habits',{});habitNames=read('habitNames',['Drink water','Move or stretch','Get daylight','Take a mindful pause','Connect with someone']);water=read('water',{});sleep=read('sleep',{});activities=read('activities',{});meals=read('meals',{});journals=read('journals',{});goals=read('goals',[]);reminder=read('reminder',null);customReminders=read('customReminders',[]);firedReminderKeys=read('firedReminderKeys',[]);bloomTasks=read('bloomTasks',[]);dailyFocus=read('dailyFocus',{});readingLogs=read('readingLogs',[]);milestones=read('milestones',[]);expenses=read('expenses',[]);personalNotes=read('personalNotes',[]);emergencyContact=read('emergencyContact',{});
+  renderAll();renderReminder();
+}
+async function cloudInit(){
+  if(!window.supabase||!window.supabase.createClient){cloudStatus('Could not load Supabase library. Check your internet connection.');return}
+  cloudClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+  const {data,error}=await cloudClient.auth.getSession();
+  if(error){cloudStatus('Auth check failed: '+error.message);return}
+  if(data.session){cloudUser=data.session.user;cloudStatus('Signed in as '+cloudUser.email+'.');}
+  cloudClient.auth.onAuthStateChange((_event,session)=>{
+    cloudUser=session?.user||null;
+    cloudStatus(cloudUser?'Signed in as '+cloudUser.email+'.':'Not signed in.');
+  });
+}
+async function cloudSignup(){
+  if(!cloudClient){cloudStatus('Cloud service is not ready. Check internet access.');return}
+  const email=$('#cloudEmail').value.trim(),password=$('#cloudPassword').value;
+  if(!email||password.length<6){cloudStatus('Enter a valid email and a password of at least 6 characters.');return}
+  cloudStatus('Creating account…');
+  const {data,error}=await cloudClient.auth.signUp({email,password});
+  if(error){cloudStatus('Signup failed: '+error.message);return}
+  if(data.session){cloudUser=data.user;cloudStatus('Account created and signed in. You can sync your data now.');}
+  else cloudStatus('Account created. Check your email to confirm it, then sign in.');
+}
+async function cloudLogin(){
+  if(!cloudClient){cloudStatus('Cloud service is not ready. Check internet access.');return}
+  const email=$('#cloudEmail').value.trim(),password=$('#cloudPassword').value;
+  if(!email||!password){cloudStatus('Enter your email and password.');return}
+  cloudStatus('Signing in…');
+  const {data,error}=await cloudClient.auth.signInWithPassword({email,password});
+  if(error){cloudStatus('Sign-in failed: '+error.message);return}
+  cloudUser=data.user;cloudStatus('Signed in as '+cloudUser.email+'. You can sync now.');
+}
+async function cloudSync(){
+  if(!cloudUser){cloudStatus('Please sign in first.');return}
+  cloudStatus('Uploading this device data…');
+  const {error}=await cloudClient.from('wellness_profiles').upsert({user_id:cloudUser.id,data:localSnapshot(),updated_at:new Date().toISOString()},{onConflict:'user_id'});
+  cloudStatus(error?'Cloud sync failed: '+error.message:'Cloud backup saved successfully.');
+}
+async function cloudLoad(){
+  if(!cloudUser){cloudStatus('Please sign in first.');return}
+  cloudStatus('Loading cloud data…');
+  const {data,error}=await cloudClient.from('wellness_profiles').select('data').eq('user_id',cloudUser.id).maybeSingle();
+  if(error){cloudStatus('Could not load cloud data: '+error.message);return}
+  if(!data){cloudStatus('No cloud backup found yet. Use “Sync this device to cloud” first.');return}
+  const local=localSnapshot(),remote=data.data||{},merged={...remote,...local};
+  applyCloudSnapshot(merged);
+  const {error:saveError}=await cloudClient.from('wellness_profiles').upsert({user_id:cloudUser.id,data:merged,updated_at:new Date().toISOString()},{onConflict:'user_id'});
+  cloudStatus(saveError?'Cloud data loaded locally, but merge backup failed: '+saveError.message:'Cloud data loaded and merged with this device. Local values take priority for matching fields.');
+}
+$('#cloudSignup').onclick=cloudSignup;
+$('#cloudLogin').onclick=cloudLogin;
+$('#cloudSync').onclick=cloudSync;
+$('#cloudLoad').onclick=cloudLoad;
+$('#cloudLogout').onclick=async()=>{if(!cloudClient)return;const {error}=await cloudClient.auth.signOut();cloudUser=null;cloudStatus(error?'Sign-out error: '+error.message:'Signed out.')};
+cloudInit();
+renderAll();
+
+
+// BLOOM 4.0 productivity, growth, money and personal knowledge interactions.
+$('#addTask').onclick=()=>{let title=$('#taskTitle').value.trim();if(!title){toast('Enter a task');return}bloomTasks.push({id:Date.now()+Math.random(),title,date:$('#taskDate').value||today(),priority:$('#taskPriority').value,done:false});write('bloomTasks',bloomTasks);$('#taskTitle').value='';renderPlanner();toast('Task added')};
+$('#taskFilter').onchange=renderPlanner;
+$('#addFocus').onclick=()=>{let v=$('#focusInput').value.trim(),a=dailyFocus[today()]||[];if(!v)return;if(a.length>=3){toast('Keep today to three priorities');return}a.push(v);dailyFocus[today()]=a;write('dailyFocus',dailyFocus);$('#focusInput').value='';renderPlanner()};
+document.addEventListener('click',e=>{
+ let x=e.target.closest('[data-focus-del]');if(x){let a=dailyFocus[today()]||[];a.splice(+x.dataset.focusDel,1);dailyFocus[today()]=a;write('dailyFocus',dailyFocus);renderPlanner()}
+ x=e.target.closest('[data-task-del]');if(x){bloomTasks.splice(+x.dataset.taskDel,1);write('bloomTasks',bloomTasks);renderPlanner()}
+ x=e.target.closest('[data-reading-del]');if(x){readingLogs=readingLogs.filter(v=>String(v.id)!==x.dataset.readingDel);write('readingLogs',readingLogs);renderGrowth()}
+ x=e.target.closest('[data-milestone-done]');if(x){let m=milestones[+x.dataset.milestoneDone];m.done=!m.done;write('milestones',milestones);renderGrowth()}
+ x=e.target.closest('[data-expense-del]');if(x){expenses=expenses.filter(v=>String(v.id)!==x.dataset.expenseDel);write('expenses',expenses);renderMoney()}
+ x=e.target.closest('[data-note-del]');if(x){personalNotes=personalNotes.filter(v=>String(v.id)!==x.dataset.noteDel);write('personalNotes',personalNotes);renderNotes()}
+});
+document.addEventListener('change',e=>{if(e.target.matches('[data-task-done]')){bloomTasks[+e.target.dataset.taskDone].done=e.target.checked;write('bloomTasks',bloomTasks);renderPlanner()}});
+$('#logReading').onclick=()=>{let title=$('#bookTitle').value.trim(),amount=Number($('#bookPages').value),kind=$('#bookKind').value;if(!title||!Number.isFinite(amount)||amount<1){toast('Enter a title and positive amount');return}readingLogs.push({id:Date.now()+Math.random(),title,amount,kind,date:today()});write('readingLogs',readingLogs);$('#bookTitle').value='';$('#bookPages').value='';renderGrowth();toast('Learning progress saved')};
+$('#addMilestone').onclick=()=>{let title=$('#milestoneTitle').value.trim();if(!title){toast('Enter a milestone');return}milestones.push({title,date:$('#milestoneDate').value,done:false});write('milestones',milestones);$('#milestoneTitle').value='';renderGrowth()};
+$('#addExpense').onclick=()=>{let title=$('#expenseTitle').value.trim(),amount=Number($('#expenseAmount').value),date=$('#expenseDate').value||today();if(!title||!Number.isFinite(amount)||amount<=0){toast('Enter expense details and a valid amount');return}expenses.push({id:Date.now()+Math.random(),title,amount,category:$('#expenseCategory').value,date});write('expenses',expenses);$('#expenseTitle').value='';$('#expenseAmount').value='';renderMoney();toast('Expense saved')};
+$('#saveNote').onclick=()=>{let title=$('#noteTitle').value.trim(),body=$('#noteBody').value.trim();if(!title||!body){toast('Add a title and note');return}personalNotes.push({id:Date.now()+Math.random(),title,body,category:$('#noteCategory').value,date:today()});write('personalNotes',personalNotes);$('#noteTitle').value='';$('#noteBody').value='';renderNotes();toast('Note saved')};
+$('#noteSearch').oninput=renderNotes;
+$('#saveEmergency').onclick=()=>{emergencyContact={name:$('#emergencyName').value.trim(),phone:$('#emergencyPhone').value.trim(),info:$('#emergencyInfo').value.trim()};write('emergencyContact',emergencyContact);renderNotes();toast('Contact saved locally')};
+document.addEventListener('click',e=>{let c=e.target.closest('[data-coach]');if(c)sendChat(c.dataset.coach)});
+
+// PWA installation and offline app-shell caching. Serve this folder over HTTPS (or localhost).
+let bloomInstallPrompt=null;
+const installButton=document.getElementById('installApp');
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();bloomInstallPrompt=e;if(installButton)installButton.hidden=false;});
+if(installButton)installButton.addEventListener('click',async()=>{
+ if(!bloomInstallPrompt){toast('Open Chrome menu and choose Install app / Add to Home screen.');return}
+ bloomInstallPrompt.prompt();await bloomInstallPrompt.userChoice;bloomInstallPrompt=null;installButton.hidden=true;
+});
+if('serviceWorker'in navigator && location.protocol!=='file:'){
+ window.addEventListener('load',async()=>{
+  try{await navigator.serviceWorker.register('./sw.js');}
+  catch(e){const s=document.getElementById('notificationStatus');if(s)s.textContent='PWA setup could not register. Open this app from its HTTPS website.';}
+ });
+}
+
+</script></body></html>
