@@ -17,3 +17,8 @@ services:
         sync: false
       - key: VAPID_SUBJECT
         value: mailto:admin@example.com
+
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash

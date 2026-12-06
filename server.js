@@ -9,6 +9,8 @@ const app = express();
 app.use(express.json({ limit: '256kb' }));
 const pool = new Pool({ connectionString: process.env.DATABASE_URL, ssl: process.env.DATABASE_URL && process.env.DATABASE_URL.includes('render.com') ? { rejectUnauthorized: false } : undefined });
 const port = process.env.PORT || 10000;
+const GEMINI_API_KEY = process.env.GEMINI_API_KEY || '';
+const GEMINI_MODEL = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
 const vapidReady = Boolean(process.env.VAPID_PUBLIC_KEY && process.env.VAPID_PRIVATE_KEY && process.env.VAPID_SUBJECT);
 if (vapidReady) webpush.setVapidDetails(process.env.VAPID_SUBJECT, process.env.VAPID_PUBLIC_KEY, process.env.VAPID_PRIVATE_KEY);
 
@@ -24,6 +26,9 @@ async function initDb() {
     last_sent_key TEXT, updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(), PRIMARY KEY(device_id,id)
   )`);
   await pool.query('CREATE INDEX IF NOT EXISTS bloom_reminders_enabled_idx ON bloom_reminders(enabled, schedule_time)');
+  await pool.query(`CREATE TABLE IF NOT EXISTS bloom_ai_conversations (id BIGSERIAL PRIMARY KEY,title VARCHAR(180) NOT NULL DEFAULT 'New conversation',created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW())`);
+  await pool.query(`CREATE TABLE IF NOT EXISTS bloom_ai_messages (id BIGSERIAL PRIMARY KEY,conversation_id BIGINT NOT NULL REFERENCES bloom_ai_conversations(id) ON DELETE CASCADE,role VARCHAR(20) NOT NULL,content TEXT NOT NULL,created_at TIMESTAMPTZ NOT NULL DEFAULT NOW())`);
+  await pool.query(`CREATE TABLE IF NOT EXISTS bloom_ai_memories (id BIGSERIAL PRIMARY KEY,category VARCHAR(80) NOT NULL DEFAULT 'General',content TEXT NOT NULL,created_at TIMESTAMPTZ NOT NULL DEFAULT NOW())`);
 }
 function validDevice(v) { return typeof v === 'string' && /^[a-zA-Z0-9_-]{8,100}$/.test(v); }
 function validTimezone(v) { try { new Intl.DateTimeFormat('en-US', { timeZone: v || 'Asia/Kolkata' }); return v || 'Asia/Kolkata'; } catch { return 'Asia/Kolkata'; } }
@@ -32,6 +37,28 @@ function localParts(date, timezone) {
   const p = Object.fromEntries(parts.map(x => [x.type, x.value]));
   return { date: `${p.year}-${p.month}-${p.day}`, time: `${p.hour}:${p.minute}` };
 }
+
+app.get('/api/ai/health', (_req,res)=>res.json({configured:Boolean(GEMINI_API_KEY),provider:'Gemini',model:GEMINI_MODEL}));
+app.get('/api/ai/conversations', async(_req,res)=>{try{const q=await pool.query('SELECT id,title,created_at,updated_at FROM bloom_ai_conversations ORDER BY updated_at DESC LIMIT 100');res.json(q.rows)}catch(e){console.error(e);res.status(500).json({error:'Could not load conversations'})}});
+app.post('/api/ai/conversations', async(_req,res)=>{try{const q=await pool.query("INSERT INTO bloom_ai_conversations(title) VALUES('New conversation') RETURNING *");res.json(q.rows[0])}catch(e){res.status(500).json({error:'Could not create conversation'})}});
+app.get('/api/ai/conversations/:id/messages', async(req,res)=>{try{const q=await pool.query('SELECT id,role,content,created_at FROM bloom_ai_messages WHERE conversation_id=$1 ORDER BY id ASC',[req.params.id]);res.json(q.rows)}catch(e){res.status(500).json({error:'Could not load chat history'})}});
+app.get('/api/ai/memories', async(_req,res)=>{try{const q=await pool.query('SELECT id,category,content,created_at FROM bloom_ai_memories ORDER BY created_at DESC');res.json(q.rows)}catch(e){res.status(500).json({error:'Could not load memories'})}});
+app.post('/api/ai/memories', async(req,res)=>{try{const {category,content}=req.body||{};if(typeof content!=='string'||!content.trim())return res.status(400).json({error:'Memory content is required'});const q=await pool.query('INSERT INTO bloom_ai_memories(category,content) VALUES($1,$2) RETURNING *',[(category||'General').slice(0,80),content.trim().slice(0,3000)]);res.json(q.rows[0])}catch(e){res.status(500).json({error:'Could not save memory'})}});
+app.delete('/api/ai/memories/:id', async(req,res)=>{try{await pool.query('DELETE FROM bloom_ai_memories WHERE id=$1',[req.params.id]);res.json({ok:true})}catch(e){res.status(500).json({error:'Could not delete memory'})}});
+app.post('/api/ai/chat', async(req,res)=>{try{
+ if(!GEMINI_API_KEY)return res.status(503).json({error:'GEMINI_API_KEY is not configured in Render environment variables.'});
+ const {conversationId,message,wellnessContext}=req.body||{};if(typeof message!=='string'||!message.trim())return res.status(400).json({error:'Message is required'});
+ let cid=conversationId; if(cid){const exists=await pool.query('SELECT id FROM bloom_ai_conversations WHERE id=$1',[cid]);if(!exists.rowCount)return res.status(404).json({error:'Conversation not found'})}else{const c=await pool.query('INSERT INTO bloom_ai_conversations(title) VALUES($1) RETURNING id',[message.trim().slice(0,42)]);cid=c.rows[0].id}
+ await pool.query("INSERT INTO bloom_ai_messages(conversation_id,role,content) VALUES($1,'user',$2)",[cid,message.trim()]);
+ const [hist,mem]=await Promise.all([pool.query('SELECT role,content FROM bloom_ai_messages WHERE conversation_id=$1 ORDER BY id DESC LIMIT 16',[cid]),pool.query('SELECT category,content FROM bloom_ai_memories ORDER BY created_at DESC LIMIT 50')]);
+ const history=hist.rows.reverse().map(m=>({role:m.role==='assistant'?'model':'user',parts:[{text:m.content}]}));
+ const system='You are BLOOM AI, a warm, practical wellness companion. Help with mood reflection, habits, goals, sleep routines, hydration, gentle planning and motivation. Be empathetic and non-judgmental. Do not diagnose, prescribe, or claim to provide medical care. For urgent danger or self-harm, encourage contacting local emergency services and a trusted person. Use the user-selected saved memories as context without inventing facts. Saved memories: '+JSON.stringify(mem.rows)+'\nCurrent optional wellness context (may be incomplete): '+JSON.stringify(wellnessContext||{});
+ const response=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(GEMINI_MODEL)}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({systemInstruction:{parts:[{text:system}]},contents:history,generationConfig:{temperature:0.65,maxOutputTokens:1200}})});
+ const data=await response.json();if(!response.ok){console.error('Gemini API error',data);return res.status(502).json({error:data.error?.message||'Gemini request failed'})}
+ const answer=data.candidates?.[0]?.content?.parts?.map(p=>p.text||'').join('\n').trim();if(!answer)return res.status(502).json({error:'Gemini returned an empty answer'});
+ await pool.query("INSERT INTO bloom_ai_messages(conversation_id,role,content) VALUES($1,'assistant',$2)",[cid,answer]);await pool.query('UPDATE bloom_ai_conversations SET updated_at=NOW() WHERE id=$1',[cid]);res.json({conversationId:cid,answer});
+ }catch(e){console.error('BLOOM AI chat failed',e);res.status(500).json({error:'AI chat failed. Check Render logs.'})}});
+
 app.get('/api/health', (_req,res) => res.json({ ok:true, service:'BLOOM Push Server', vapidConfigured:vapidReady }));
 app.get('/api/push/public-key', (_req,res) => {
   if (!vapidReady) return res.status(503).json({ error:'Push keys are not configured on the server.' });

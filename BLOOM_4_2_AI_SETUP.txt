@@ -1,0 +1,18 @@
+BLOOM 4.2 AI WELLNESS INTEGRATION
+
+This update preserves the existing BLOOM PWA pages and push reminder service, and adds an AI Studio page with Gemini chat, PostgreSQL conversation history, and an explicit user-controlled memory vault.
+
+RENDER ENVIRONMENT VARIABLES
+- Keep existing DATABASE_URL, VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY, VAPID_SUBJECT.
+- Add GEMINI_API_KEY from Google AI Studio.
+- GEMINI_MODEL defaults to gemini-2.5-flash.
+
+After deploying, server.js creates bloom_ai_conversations, bloom_ai_messages, and bloom_ai_memories tables in the same Neon database. No manual SQL is required.
+
+SECURITY / PRIVACY
+- Never commit Gemini or VAPID secrets to GitHub. Add GEMINI_API_KEY only in Render Environment.
+- This starter does not implement user authentication; it is suitable only for a private single-user deployment. Do not share the public URL as a multi-user private-data service without adding authentication.
+- Memories are saved only when the user explicitly enters and saves them. Wellness context is sent with each chat request for personalization but is not automatically saved as a memory.
+- AI guidance is supportive and not medical advice.
+
+Deploy: commit these project files to the same GitHub repository/root used by the existing Render service. Render redeploys automatically. Add GEMINI_API_KEY in Render Environment before testing AI Studio.
